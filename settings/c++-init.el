@@ -1,25 +1,25 @@
 ;; C/C++ settings
-(defun add-pragma ()
-  "Add '#pragma once' to an empty file if its extension is '.hpp'"
-  (when (and (string= (file-name-extension (buffer-file-name)) "hpp")
+(defun my/add-pragma-once ()
+  "Add '#pragma once' to an empty .hpp file."
+  (when (and buffer-file-name
+             (string= (file-name-extension buffer-file-name) "hpp")
              (= (buffer-size) 0))
     (insert "#pragma once\n")
     (set-buffer-modified-p nil)))
 
-(defun c++-mode-hook ()
-  (add-pragma)
-  (setq c-default-style "stroustrup")
-  (setq c-basic-offset 4))
+(defun my/c-c++-setup ()
+  (my/add-pragma-once)
+  (c-set-style "stroustrup")
+  (setq c-basic-offset 4)
+  ;; Indent 'case' labels one level inside 'switch'
+  (c-set-offset 'case-label '+))
 
-(add-hook 'c++-mode-hook 'c++-mode-hook)
-(add-hook 'c-mode-hook 'c++-mode-hook)
+(add-hook 'c-mode-hook #'my/c-c++-setup)
+(add-hook 'c++-mode-hook #'my/c-c++-setup)
 
-;; Associate .h and .hpp files with c++-mode
-(add-to-list 'auto-mode-alist '("\\.h\\'" . c++-mode))
-(add-to-list 'auto-mode-alist '("\\.hpp\\'" . c++-mode))
-
-(add-to-list 'auto-mode-alist '("\\.c\\'" . c++-mode))
-(add-to-list 'auto-mode-alist '("\\.cpp\\'" . c++-mode))
+;; Associate C/C++ headers and sources with c++-mode
+(dolist (ext '("\\.h\\'" "\\.hpp\\'" "\\.c\\'" "\\.cpp\\'"))
+  (add-to-list 'auto-mode-alist (cons ext 'c++-mode)))
 
 (provide 'c++-init)
 
