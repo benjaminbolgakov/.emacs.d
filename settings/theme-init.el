@@ -38,7 +38,7 @@
 ; Default & Runtime Switching ;
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
-(defvar my/default-theme 'exotica
+(defvar my/default-theme 'molokai
   "Default theme loaded at Emacs startup.")
 
 (defun my/load-theme (theme)
