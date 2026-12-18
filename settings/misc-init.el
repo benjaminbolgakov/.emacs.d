@@ -1,5 +1,3 @@
-;; ==== Package Configurations ====
-
 ;; Dashboard on startup
 (use-package dashboard
   :ensure t
